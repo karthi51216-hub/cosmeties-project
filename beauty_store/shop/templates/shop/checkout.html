@@ -1,0 +1,268 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="checkout-wrap">
+  <div class="checkout-grid">
+    <div class="checkout-left">
+      <h2>Checkout</h2>
+
+      <form id="checkoutForm">
+        {% csrf_token %}
+
+        <div class="section-title">1. Shipping Address</div>
+        <div class="section-sub">Please enter your delivery details below to proceed.</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name*</label>
+            <input type="text" name="first_name" value="Narmatha" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" value="Tharmaraj">
+          </div>
+          <div class="form-group">
+            <label>Mobile No*</label>
+            <input type="text" name="mobile" value="1234567890" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Address*</label>
+          <textarea name="address" required>123 Luxury lane, Tenkasi.</textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>City*</label>
+            <input type="text" name="city" value="Tenkasi" required>
+          </div>
+          <div class="form-group">
+            <label>State*</label>
+            <input type="text" name="state" value="Tamil Nadu" required>
+          </div>
+          <div class="form-group">
+            <label>Pin code*</label>
+            <input type="text" name="pincode" value="627859" required>
+          </div>
+        </div>
+
+        <div class="section-title">2. Shipping Method</div>
+
+        <label class="shipping-option active" onclick="selectShipping(this)">
+          <span>
+            <input type="radio" name="shipping_method" value="Standard Delivery (3-5 Business days)" checked hidden>
+            Standard Delivery<br><small>3-5 Business Day</small>
+          </span>
+          <span>₹50</span>
+        </label>
+
+        <label class="shipping-option" onclick="selectShipping(this)">
+          <span>
+            <input type="radio" name="shipping_method" value="Premium Delivery (1-2 Business days)" hidden>
+            Premium Delivery<br><small>1-2 Business Day</small>
+          </span>
+          <span>₹100</span>
+        </label>
+
+        <div class="section-title">3. Payment Method</div>
+
+        <div class="payment-tabs">
+          <button type="button" class="pay-tab active" onclick="showPayment('card', this)">💳 Credit Card</button>
+          <button type="button" class="pay-tab" onclick="showPayment('netbanking', this)">🏦 Net Banking</button>
+          <button type="button" class="pay-tab" onclick="showPayment('upi', this)">📲 UPI</button>
+        </div>
+
+        <input type="hidden" name="payment_method" id="paymentMethodInput" value="card">
+
+        <div id="card-box" class="payment-box active">
+          <div class="form-group">
+            <label>Card Number*</label>
+            <input type="text" value="4111 1111 1111 1111" readonly>
+          </div>
+
+          <div class="form-row" style="grid-template-columns:1fr 1fr;">
+            <div class="form-group">
+              <label>Expiry Date*</label>
+              <input type="text" value="12/2030" readonly>
+            </div>
+            <div class="form-group">
+              <label>CVV*</label>
+              <input type="text" value="123" readonly>
+            </div>
+          </div>
+        </div>
+
+        <div id="netbanking-box" class="payment-box">
+          <div class="form-group">
+            <label>Savings Account No*</label>
+            <input type="text" name="account_number" value="0000 0000 0000 0">
+          </div>
+
+          <div class="form-group">
+            <label>Account Holder Name*</label>
+            <input type="text" name="account_holder_name" value="Narmatha">
+          </div>
+
+          <div class="form-group">
+            <label>Bank Name*</label>
+            <input type="text" name="bank_name" value="IOB">
+          </div>
+        </div>
+
+        <div id="upi-box" class="payment-box">
+          <label class="upi-option active" onclick="selectUpi(this)">
+            <input type="radio" name="upi_app" value="gpay" checked hidden>
+            <span>Google Pay</span>
+          </label>
+
+          <label class="upi-option" onclick="selectUpi(this)">
+            <input type="radio" name="upi_app" value="phonepe" hidden>
+            <span>PhonePe</span>
+          </label>
+
+          <label class="upi-option" onclick="selectUpi(this)">
+            <input type="radio" name="upi_app" value="paytm" hidden>
+            <span>Paytm</span>
+          </label>
+        </div>
+
+        <button type="submit" class="place-btn" id="placeOrderBtn">Place Order</button>
+      </form>
+    </div>
+
+    <div class="order-box">
+      <h3>Order Summary</h3>
+
+      {% for item in cart_items %}
+      <div class="order-item">
+        {% if item.product.image %}
+        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+        {% endif %}
+        <div style="flex:1">
+          <div><strong>{{ item.product.name }}</strong></div>
+          <div>Qty: {{ item.quantity }}</div>
+        </div>
+        <div><strong>₹{{ item.subtotal }}</strong></div>
+      </div>
+      {% endfor %}
+
+      <div class="order-line"><span>Subtotal</span><span>₹{{ subtotal }}</span></div>
+      <div class="order-line"><span>Estimated Shipping</span><span>₹{{ shipping_charge }}</span></div>
+      <div class="order-line"><span>GST</span><span>₹{{ gst }}</span></div>
+      <div class="order-total"><span>Total</span><span>₹{{ grand_total }}</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="payment-overlay" id="paymentOverlay" style="display:none;">
+  <div class="payment-popup">
+    <div class="loader"></div>
+    <h3>Processing Your Payment.</h3>
+    <p>Please wait while we securely confirm your transaction.<br>Do not refresh or close this page</p>
+    <small>Powered by secure Payment Gateway</small>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+function showPayment(type, btn){
+    document.querySelectorAll('.pay-tab').forEach(tab => tab.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('paymentMethodInput').value = type;
+
+    document.querySelectorAll('.payment-box').forEach(box => box.classList.remove('active'));
+
+    if(type === 'card') document.getElementById('card-box').classList.add('active');
+    if(type === 'netbanking') document.getElementById('netbanking-box').classList.add('active');
+    if(type === 'upi') document.getElementById('upi-box').classList.add('active');
+}
+
+function selectUpi(el){
+    document.querySelectorAll('.upi-option').forEach(item => item.classList.remove('active'));
+    el.classList.add('active');
+    const radio = el.querySelector('input[type="radio"]');
+    if(radio) radio.checked = true;
+}
+
+function selectShipping(el){
+    document.querySelectorAll('.shipping-option').forEach(item => item.classList.remove('active'));
+    el.classList.add('active');
+    const radio = el.querySelector('input[type="radio"]');
+    if(radio) radio.checked = true;
+}
+
+document.getElementById('checkoutForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const form = document.getElementById('checkoutForm');
+    const formData = new FormData(form);
+
+    fetch("{% url 'shop:create_razorpay_order' %}", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (!data.success) {
+            alert(data.message);
+            return;
+        }
+
+        const options = {
+            key: "{{ razorpay_key_id }}",
+            amount: data.amount,
+            currency: data.currency,
+            name: data.name,
+            description: data.description,
+            order_id: data.razorpay_order_id,
+            prefill: data.prefill,
+            theme: {
+                color: "#f72585"
+            },
+            handler: function (response) {
+                document.getElementById('paymentOverlay').style.display = 'flex';
+
+                const verifyData = new FormData();
+                verifyData.append("csrfmiddlewaretoken", document.querySelector('[name=csrfmiddlewaretoken]').value);
+                verifyData.append("order_id", data.order_id);
+                verifyData.append("razorpay_payment_id", response.razorpay_payment_id);
+                verifyData.append("razorpay_order_id", response.razorpay_order_id);
+                verifyData.append("razorpay_signature", response.razorpay_signature);
+
+                fetch("{% url 'shop:verify_payment' %}", {
+                    method: "POST",
+                    body: verifyData
+                })
+                .then(res => res.json())
+                .then(result => {
+                    if (result.success) {
+                        window.location.href = result.redirect_url;
+                    } else {
+                        document.getElementById('paymentOverlay').style.display = 'none';
+                        alert(result.message);
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('paymentOverlay').style.display = 'none';
+                    console.log(error);
+                    alert("Payment verification failed");
+                });
+            }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.open();
+    })
+    .catch(error => {
+        console.log(error);
+        alert("Order creation failed");
+    });
+});
+</script>
+
+{% endblock %}

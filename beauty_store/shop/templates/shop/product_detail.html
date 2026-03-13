@@ -1,0 +1,445 @@
+
+
+
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .product-detail-wrapper{
+        max-width: 1250px;
+        margin: 30px auto 60px;
+        padding: 0 20px;
+    }
+
+    .product-top{
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 36px;
+        align-items: start;
+    }
+
+    .product-image-box{
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .product-image-box img{
+        width: 100%;
+        height: 520px;
+        object-fit: cover;
+        display: block;
+        border-radius: 18px;
+    }
+
+    .product-info-box{
+        padding-top: 10px;
+    }
+
+    .product-title{
+        font-size: 42px;
+        font-weight: 700;
+        color: #2a2a2a;
+        margin-bottom: 14px;
+    }
+
+    .product-rating{
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 14px;
+    }
+
+    .product-short{
+        font-size: 16px;
+        color: #222;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    .product-desc{
+        font-size: 15px;
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 18px;
+        max-width: 520px;
+    }
+
+    .product-price{
+        color: #ff2b84;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .shade-label{
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #333;
+    }
+
+    .shade-list{
+        display: flex;
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+
+    .shade-dot{
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: inline-block;
+        border: 2px solid transparent;
+        cursor: pointer;
+    }
+
+    .shade-dot.active{
+        border-color: #333;
+    }
+
+    .product-actions-row{
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 20px;
+    }
+
+    .qty-box{
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #f1f1f1;
+        border-radius: 12px;
+        padding: 10px 16px;
+        min-width: 110px;
+        justify-content: center;
+    }
+
+    .qty-btn{
+        border: none;
+        background: transparent;
+        font-size: 20px;
+        cursor: pointer;
+        color: #555;
+    }
+
+    .qty-count{
+        font-weight: 700;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .add-cart-btn{
+        min-width: 220px;
+        height: 46px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ff4f9a, #f72585);
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 18px rgba(247, 37, 133, 0.20);
+    }
+
+    .tab-section{
+        margin-top: 34px;
+    }
+
+    .tabs{
+        display: flex;
+        gap: 50px;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+    }
+
+    .tab-btn{
+        background: none;
+        border: none;
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        padding: 0 0 10px;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.active{
+        color: #ff2b84;
+        border-bottom-color: #ff2b84;
+    }
+
+    .tab-content{
+        display: none;
+        font-size: 15px;
+        line-height: 1.9;
+        color: #444;
+    }
+
+    .tab-content.active{
+        display: block;
+    }
+
+    .tab-content h4{
+        margin-top: 20px;
+        margin-bottom: 10px;
+        color: #222;
+        font-size: 18px;
+    }
+
+    .tab-content ul{
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    .related-section{
+        margin-top: 42px;
+    }
+
+    .related-title{
+        font-size: 28px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 20px;
+    }
+
+    .related-grid{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .related-card{
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+        padding: 12px;
+        text-align: center;
+    }
+
+    .related-card img{
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+
+    .related-card h5{
+        font-size: 16px;
+        margin: 8px 0 12px;
+        color: #222;
+    }
+
+    .related-btn{
+        display: inline-block;
+        min-width: 110px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ff4f9a, #f72585);
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    @media (max-width: 992px){
+        .product-top{
+            grid-template-columns: 1fr;
+        }
+
+        .related-grid{
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .product-image-box img{
+            height: 420px;
+        }
+    }
+
+    @media (max-width: 640px){
+        .product-title{
+            font-size: 30px;
+        }
+
+        .product-actions-row{
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .related-grid{
+            grid-template-columns: 1fr;
+        }
+
+        .product-image-box img{
+            height: 320px;
+        }
+    }
+</style>
+
+<div class="product-detail-wrapper">
+
+    <div class="product-top">
+        <div class="product-image-box">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <img src="{% static 'images/hero-fallback.png' %}" alt="{{ product.name }}">
+            {% endif %}
+        </div>
+
+        <div class="product-info-box">
+            <h1 class="product-title">{{ product.name }}</h1>
+
+            <div class="product-rating">⭐ 4.8 (214 Reviews)</div>
+
+            <div class="product-short">
+                Luxury. Comfort. Timeless Color.
+            </div>
+
+            <div class="product-desc">
+                Glowify {{ product.name }} delivers rich, creamy color with a smooth satin glow.
+                Designed for women who love elegant without dryness, this formula glides effortlessly
+                and keeps your lips soft, hydrated, and radiant all day.
+            </div>
+
+            <div class="product-price">Price: ₹{{ product.final_price }}</div>
+
+            <div class="shade-label">Shade</div>
+            <div class="shade-list">
+                <span class="shade-dot active" style="background:#f08ca0;"></span>
+                <span class="shade-dot" style="background:#e54a63;"></span>
+                <span class="shade-dot" style="background:#d97f72;"></span>
+                <span class="shade-dot" style="background:#c76a69;"></span>
+                <span class="shade-dot" style="background:#6e3d3f;"></span>
+            </div>
+
+            <div class="product-actions-row">
+                <div class="qty-box">
+                    <button type="button" class="qty-btn" onclick="decreaseQty()">-</button>
+                    <span class="qty-count" id="qtyCount">1</span>
+                    <button type="button" class="qty-btn" onclick="increaseQty()">+</button>
+                </div>
+
+                <a href="{% url 'shop:add_to_cart' product.id %}" class="add-cart-btn">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-section">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'description')">Product Description</button>
+            <button class="tab-btn" onclick="openTab(event, 'howtouse')">How to Use</button>
+            <button class="tab-btn" onclick="openTab(event, 'benefits')">Benifits</button>
+        </div>
+
+        <div id="description" class="tab-content active">
+            <div class="product-short">Luxury. Comfort. Timeless Color.</div>
+
+            <p>
+                Glowify Cream Luxe Finish Lipstick delivers rich, creamy color with a smooth satin glow.
+                Designed for women who love elegant without dryness, this formula glides effortlessly
+                and keeps your lips soft, hydrated, and radiant all day.
+            </p>
+
+            <p>
+                Perfect for everyday sophistication or evening glam.
+            </p>
+
+            <h4>Product Details</h4>
+            <ul>
+                <li>Net Weight: 3.5g</li>
+                <li>Finish: Cream Luxe (Satin Glow)</li>
+                <li>Skin Type: Suitable for all</li>
+                <li>Dermatologically Tested</li>
+            </ul>
+        </div>
+
+        <div id="howtouse" class="tab-content">
+            <ol>
+                <li>Start with clean, dry lips.</li>
+                <li>Outline with a lip liner (optional).</li>
+                <li>Apply directly from the bullet for full coverage.</li>
+                <li>Blot lightly for a softer finish.</li>
+            </ol>
+
+            <h4>Enriched With</h4>
+            <ul>
+                <li>Vitamin E – Nourishes &amp; protects lips</li>
+                <li>Shea Butter – Deep hydration &amp; smoothness</li>
+                <li>Jojoba Oil – Softens &amp; enhances comfort</li>
+            </ul>
+
+            <h4>Perfect For</h4>
+            <ul>
+                <li>Daily office wear</li>
+                <li>Special occasions</li>
+                <li>Bridal &amp; festive makeup</li>
+            </ul>
+        </div>
+
+        <div id="benefits" class="tab-content">
+            <ol>
+                <li>Deep hydration</li>
+                <li>Smooth creamy glide</li>
+                <li>Rich one-swipe color</li>
+                <li>Lightweight comfort</li>
+                <li>Soft satin glow</li>
+                <li>Long-lasting wear</li>
+            </ol>
+        </div>
+    </div>
+
+    {% if related_products %}
+    <div class="related-section">
+        <h3 class="related-title">You may also Like</h3>
+
+        <div class="related-grid">
+            {% for item in related_products %}
+            <div class="related-card">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                {% else %}
+                    <img src="{% static 'images/hero-fallback.png' %}" alt="{{ item.name }}">
+                {% endif %}
+                <h5>{{ item.name }}</h5>
+                <a href="{% url 'shop:product_detail' item.slug %}" class="related-btn">Shop Now</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+function openTab(event, tabId){
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => tab.classList.remove('active'));
+    contents.forEach(content => content.classList.remove('active'));
+
+    event.currentTarget.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+}
+
+function increaseQty(){
+    const qty = document.getElementById('qtyCount');
+    qty.textContent = parseInt(qty.textContent) + 1;
+}
+
+function decreaseQty(){
+    const qty = document.getElementById('qtyCount');
+    let current = parseInt(qty.textContent);
+    if(current > 1){
+        qty.textContent = current - 1;
+    }
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="hero-slider-section">
+    <div class="hero-slider">
+
+        {% for slide in hero_slides %}
+        <div class="hero-slide {% if forloop.first %}active{% endif %}">
+            {% if slide.image %}
+             <img src="{{ slide.image.url }}" alt="Hero Banner">
+             {% endif %}
+        </div>
+        {% empty %}
+         <div class="hero-slide active">
+            <img src="{% static 'images/hero-fallback.png' %}" alt="Hero Banner">
+        </div>
+        {% endfor %}
+
+        <button class="hero-arrow hero-arrow-left" type="button" onclick="prevHeroSlide()">❮</button>
+        <button class="hero-arrow hero-arrow-right" type="button" onclick="nextHeroSlide()">❯</button>
+    </div>
+</section>
+
+
+
+<!-- PERFORMANCE INGREDIENTS SECTION -->
+
+<section class="ingredients-section">
+    <div class="container">
+
+        <div class="ingredients-title">
+            <h2>{{ ingredient_section.title|default:"Where Luxury Meets Skin Science" }}</h2>
+        </div>
+
+        <div class="ingredients-row">
+
+            <div class="ingredients-left">
+                {% if ingredient_section and ingredient_section.image_one %}
+                    <img src="{{ ingredient_section.image_one.url }}" alt="Ingredient Image 1" class="ingredient-img img-one">
+                {% endif %}
+
+                {% if ingredient_section and ingredient_section.image_two %}
+                    <img src="{{ ingredient_section.image_two.url }}" alt="Ingredient Image 2" class="ingredient-img img-two">
+                {% endif %}
+            </div>
+
+            <div class="ingredients-right">
+                <p>
+                    {{ ingredient_section.description|default:"At Glowify, we believe oily skin deserves premium care. Our dermatologist-tested formula blends advanced ingredients with elegant skincare innovation — giving you confidence without compromise." }}
+                </p>
+            </div>
+
+        </div>
+
+        <div class="ingredients-heading">
+            <h2>Powered by Performance Ingredients</h2>
+        </div>
+
+        <div class="ingredients-grid">
+            <div class="ingredient-banner-card">
+                <div class="ingredient-card-text">
+                    <h3>Niacinamide</h3>
+                    <p>Refines pores and regulates excess oil production.</p>
+                </div>
+                <img src="{% static 'images/p4.png' %}" alt="Niacinamide">
+            </div>
+
+            <div class="ingredient-banner-card">
+                <div class="ingredient-card-text">
+                    <h3>Charcoal Complex</h3>
+                    <p>Deep cleanses pores and removes impurities.</p>
+                </div>
+                <img src="{% static 'images/p3.png' %}" alt="Charcoal Complex">
+            </div>
+
+            <div class="ingredient-banner-card">
+                <div class="ingredient-card-text">
+                    <h3>Tea Tree Extract</h3>
+                    <p>Helps reduce acne and calm irritation.</p>
+                </div>
+                <img src="{% static 'images/p2.png' %}" alt="Tea Tree Extract">
+            </div>
+
+            <div class="ingredient-banner-card">
+                <div class="ingredient-card-text">
+                    <h3>Hyaluronic Acid</h3>
+                    <p>Provides hydration without heaviness.</p>
+                </div>
+                <img src="{% static 'images/p1.png' %}" alt="Hyaluronic Acid">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+ 
+<!-- WHY GLOWIFY SECTION -->
+<section class="why-glowify-section">
+    <div class="container">
+        <h2 class="section-title">Top Categories</h2>
+
+        <div class="top-category-slider">
+            <div class="top-category-track">
+                <div class="top-category-card">
+                    <img src="{% static 'images/c1.png' %}" alt="Lipsticks">
+                    <h3>Lipsticks</h3>
+                    <p>Vibrant & Bold Color</p>
+                    <a href="{% url 'shop:shop' %}" class="shop-btn">Shop Now</a>
+                </div>
+
+                <div class="top-category-card">
+                    <img src="{% static 'images/c2.png' %}" alt="Skincare">
+                    <h3>Skincare</h3>
+                    <p>Hydrating essentials</p>
+                    <a href="{% url 'shop:shop' %}" class="shop-btn">Shop Now</a>
+                </div>
+
+                <div class="top-category-card">
+                    <img src="{% static 'images/c3.png' %}" alt="Eye Makeup">
+                    <h3>Eye Makeup</h3>
+                    <p>Shadows & Liners</p>
+                    <a href="{% url 'shop:shop' %}" class="shop-btn">Shop Now</a>
+                </div>
+
+                <div class="top-category-card">
+                    <img src="{% static 'images/c4.png' %}" alt="Hair care">
+                    <h3>Hair care</h3>
+                    <p>Shampoos & Oils</p>
+                    <a href="{% url 'shop:shop' %}" class="shop-btn">Shop Now</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title why-title">Why Glowify</h2>
+
+        <div class="why-glowify-wrap">
+            <div class="why-left">
+                <div class="flower-bg rotate-flower"></div>
+                <img src="{% static 'images/ChatGPT Image Feb 23, 2026, 11_02_27 AM.png' %}" alt="Why Glowify Girl" class="why-girl">
+            </div>
+
+            <div class="why-right">
+                <div class="why-point point-1">
+                    <span class="why-number">01</span>
+                    <div class="why-box">Clean Beauty Promise</div>
+                </div>
+
+                <div class="why-point point-2">
+                    <span class="why-number">02</span>
+                    <div class="why-box">Proven Results</div>
+                </div>
+
+                <div class="why-point point-3">
+                    <span class="why-number">03</span>
+                    <div class="why-box">Expert Formulated</div>
+                </div>
+
+                <div class="why-point point-4">
+                    <span class="why-number">04</span>
+                    <div class="why-box">Sustainable Beauty</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HAPPY CUSTOMERS -->
+<section class="testimonial-section">
+    <div class="container">
+        <h2 class="section-title">Happy Customers</h2>
+
+        <div class="testimonial-wrapper">
+            <button class="testimonial-btn left" onclick="prevTestimonial()">&#10094;</button>
+
+            <div class="testimonial-card">
+                <img id="testimonial-image" src="{% static 'images/customer3.jpg' %}" alt="customer">
+                <div class="stars">★★★★★</div>
+                <p id="testimonial-text">
+                    Finally, a premium cream that actually controls my oil without making my skin dry.
+                    My face stays matte even in humid weather!
+                </p>
+                <h4 id="testimonial-name">- Priya S., Chennai</h4>
+            </div>
+
+            <button class="testimonial-btn right" onclick="nextTestimonial()">&#10095;</button>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+    <div class="container">
+        <div class="newsletter-box">
+            <h2>Join The Inner Circle</h2>
+            <p>Sign up to receive early access to new launches, exclusive offers and skincare tips.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter Your Email">
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-section">
+    <div class="container">
+        <div class="promo-banner">
+            <img src="{% static 'images/ChatGPT Image Feb 23, 2026, 10_39_30 AM.png' %}" alt="girl" class="promo-girl float-up-down">
+
+            <div class="sale-tag rotate-slow">
+                Flash Sale <br> 50% <br> Off
+            </div>
+
+            <div class="promo-content">
+                <h2>Glow Confidently every Day</h2>
+                <a href="{% url 'shop:shop' %}" class="promo-btn pulse-btn">Shop Now</a>
+            </div>
+        
+            <img src="{% static 'images/ChatGPT_Image_Feb_19__2026__12_29_17_PM-removebg-preview.png' %}" alt="products" class="promo-products float-left-right">
+        </div>
+
+    </div>
+</section>
+
+
+<script>
+let heroIndex = 0;
+const heroSlides = document.querySelectorAll('.hero-slide');
+
+function showHeroSlide(index) {
+    if (!heroSlides.length) return;
+
+    heroSlides.forEach(slide => slide.classList.remove('active'));
+
+    if (index >= heroSlides.length) {
+        heroIndex = 0;
+    }
+
+    if (index < 0) {
+        heroIndex = heroSlides.length - 1;
+    }
+
+    heroSlides[heroIndex].classList.add('active');
+}
+
+function nextHeroSlide() {
+    heroIndex++;
+    if (heroIndex >= heroSlides.length) {
+        heroIndex = 0;
+    }
+    showHeroSlide(heroIndex);
+}
+
+function prevHeroSlide() {
+    heroIndex--;
+    if (heroIndex < 0) {
+        heroIndex = heroSlides.length - 1;
+    }
+    showHeroSlide(heroIndex);
+}
+
+if (heroSlides.length > 1) {
+    setInterval(nextHeroSlide, 3000);
+}
+</script>
+
+{% endblock %}

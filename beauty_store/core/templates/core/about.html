@@ -1,0 +1,125 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<section class="about-hero-section">
+    <div class="about-hero-bg">
+        {% if about and about.hero_image %}
+            <img src="{{ about.hero_image.url }}" alt="About Hero">
+        {% else %}
+            <img src="{% static 'images/about-hero.jpg' %}" alt="About Hero">
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <div class="about-hero-card">
+            <h1>{{ about.hero_title|default:"The Art of Radiant Skin" }}</h1>
+            <p>{{ about.hero_subtitle|default:"The legacy of timeless beauty and scientific precision, crafted for the modern connoisseur." }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="about-story-section">
+    <div class="container">
+        <div class="about-story-grid">
+            <div class="about-story-text">
+                <div class="about-text-block">
+                    <h2>{{ about.story_title|default:"Our story" }}</h2>
+                    <p>{{ about.story_text|default:"At Glowify, beauty is more than makeup—it's confidence, self-expression, and self-love. We create high-quality, skin-friendly cosmetics designed to enhance your natural glow. Every product is crafted with care, combining modern beauty trends with premium ingredients to deliver long-lasting radiance." }}</p>
+                </div>
+
+                <div class="about-text-block">
+                    <h2>{{ about.mission_title|default:"Our Mission" }}</h2>
+                    <p>{{ about.mission_text|default:"To make beauty accessible, empowering, and effortless for everyone. From bold lip shades to everyday essentials, our collection are designed to suit every skin tone and style. We believe that beauty should feel comfortable, look stunning, and inspire confidence." }}</p>
+                </div>
+            </div>
+
+            <div class="about-story-image">
+                {% if about and about.story_image %}
+                    <img src="{{ about.story_image.url }}" alt="Our Story">
+                {% else %}
+                    <img src="{% static 'images/about-story.jpg' %}" alt="Our Story">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="core-values-section">
+    <div class="container">
+        <h2 class="section-title">Our Core Values</h2>
+
+        <div class="core-values-grid">
+            {% for value in values %}
+            <div class="core-value-card">
+                <div class="core-value-icon">
+                    {% if value.icon %}
+                        <img src="{{ value.icon.url }}" alt="{{ value.title }}">
+                    {% else %}
+                    <img src="{% static 'images/default-icon.png' %}" alt="{{ value.title }}"> 
+                      
+                    {% endif %}
+                </div>
+                <h3>{{ value.title }}</h3>
+                <p>{{ value.description }}</p>
+            </div>
+            {% empty %}
+            <div class="core-value-card">
+                <div class="core-value-icon"><img src="{% static 'images/default-icon.png' %}" alt=""></div>
+                <h3>Premium Quality</h3>
+                <p>We craft high-performance beauty products with carefully selected, skin-loving ingredients.</p>
+            </div>
+
+            <div class="core-value-card">
+                <div class="core-value-icon"><img src="{% static 'images/default-icon.png' %}" alt=""></div>
+                <h3>Empowered Confidence</h3>
+                <p>Our mission is to inspire confidence and celebrate individuality through every beauty ritual.</p>
+            </div>
+
+            <div class="core-value-card">
+                <div class="core-value-icon"><img src="{% static 'images/default-icon.png' %}" alt=""></div>
+                <h3>Ethical Beauty</h3>
+                <p>Cruelty-free, responsibly made cosmetics for a beautiful and conscious lifestyle.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="founder-section">
+    <div class="container">
+        <div class="founder-grid">
+            <div class="founder-image">
+                {% if about and about.founder_image %}
+                    <img src="{{ about.founder_image.url }}" alt="Founder">
+                {% else %}
+                    <img src="{% static 'images/founder.jpg' %}" alt="Founder">
+                {% endif %}
+            </div>
+
+            <div class="founder-content">
+                <h2>{{ about.founder_title|default:"Meet the Founder" }}</h2>
+                <p>{{ about.founder_text|default:"Gloria Gomez always believes in a story. Since she started her brand, she brought a vision—to create beauty products that celebrate confidence, self-expression, and everyday elegance. With a passion for mindful formulations and modern beauty essentials, she built a collection rooted in quality without compromise." }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="commitment-section">
+    <div class="container">
+        <div class="commitment-card">
+            <h2>{{ about.commitment_title|default:"Our Unwavering Commitment" }}</h2>
+            <p>{{ about.commitment_text|default:"At our core, we are dedicated to creating beauty that is innovative. We are committed to crafting high-quality, skin-friendly products that combine innovation, safety, and performance. Every formula is thoughtfully developed to deliver comfort, long-lasting wear, and visible results." }}</p>
+            <a href="{{ about.button_link|default:'#' }}" class="commitment-btn">
+                {{ about.button_text|default:"View sustainability Report" }}
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+

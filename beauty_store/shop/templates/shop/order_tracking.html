@@ -1,0 +1,70 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.track-wrap{max-width:1280px;margin:30px auto 60px;padding:0 20px;}
+.track-grid{display:grid;grid-template-columns:1.5fr 340px;gap:28px;margin-bottom:40px}
+.track-box,.detail-box{background:#fff;border:1px solid #f4dbe6;border-radius:20px;padding:22px;box-shadow:0 8px 18px rgba(0,0,0,.05)}
+.track-title{background:linear-gradient(135deg,#ff4f9a,#f72585);color:#fff;padding:18px 22px;border-radius:14px;font-size:22px;font-weight:700;margin-bottom:24px}
+.steps{display:flex;justify-content:space-between;align-items:center;margin:24px 0 18px;position:relative}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:17px;height:2px;background:#d8d8d8;z-index:0}
+.step{position:relative;z-index:1;text-align:center;width:25%}
+.dot{width:36px;height:36px;border-radius:50%;background:#ddd;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.step.active .dot{background:#ffd7e8;color:#f72585}
+.map-box img{width:100%;border-radius:12px}
+.live-btn{display:inline-block;margin-top:18px;padding:12px 22px;background:linear-gradient(135deg,#ff4f9a,#f72585);color:#fff;text-decoration:none;border-radius:10px;font-weight:700}
+@media(max-width:960px){.track-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="track-wrap">
+  <div class="track-grid">
+    <div class="track-box">
+      <div class="track-title">{{ order.items.first.product.name|default:"Order Tracking" }}</div>
+
+      <div class="steps">
+        <div class="step active">
+          <div class="dot">✓</div>
+          <div>Ordered</div>
+        </div>
+        <div class="step {% if order.status == 'processing' or order.status == 'shipped' or order.status == 'out_for_delivery' or order.status == 'delivered' %}active{% endif %}">
+          <div class="dot">✓</div>
+          <div>Processing</div>
+        </div>
+        <div class="step {% if order.status == 'shipped' or order.status == 'out_for_delivery' or order.status == 'delivered' %}active{% endif %}">
+          <div class="dot">✓</div>
+          <div>Shipped</div>
+        </div>
+        <div class="step {% if order.status == 'out_for_delivery' or order.status == 'delivered' %}active{% endif %}">
+          <div class="dot">✓</div>
+          <div>Out for Delivery</div>
+        </div>
+      </div>
+
+      <p style="text-align:center;color:#666;font-style:italic;">
+        {{ order.tracking_note|default:"Your order is currently being processed." }}
+      </p>
+
+      <div class="map-box">
+        <img src="{% static 'images/map.jpg' %}" alt="Map">
+      </div>
+
+     <a href="{% url 'shop:shop' %}" class="live-btn">Continue Shopping</a>
+    </div>
+
+    <div class="detail-box">
+      <h3>Delivery Details</h3>
+      <p><strong>Order Number</strong><br>#{{ order.id }}</p>
+      <p><strong>Shipping Address</strong><br>
+        {{ order.address }}<br>
+        {{ order.city }}<br>
+        {{ order.pincode }}
+      </p>
+      <p><strong>Shipping Method</strong><br>{{ order.shipping_method }}</p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

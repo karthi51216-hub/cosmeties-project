@@ -1,0 +1,315 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .auth-wrapper{
+        max-width: 1250px;
+        margin: 30px auto 60px;
+        padding: 0 20px;
+    }
+
+    .auth-layout{
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 40px;
+        align-items: center;
+        min-height: 650px;
+    }
+
+    .auth-left{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .auth-left img{
+        max-width: 420px;
+        width: 100%;
+        object-fit: contain;
+    }
+
+    .auth-right{
+        background: #fff;
+        border: 1px solid #f2cddc;
+        border-radius: 18px;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+        padding: 28px 30px;
+    }
+
+    .auth-top-title{
+        text-align: center;
+        font-size: 38px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 22px;
+    }
+
+    .form-title{
+        text-align: center;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        color: #222;
+    }
+
+    .form-group{
+        margin-bottom: 14px;
+    }
+
+    .form-group label{
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #333;
+    }
+
+    .form-group input{
+        width: 100%;
+        height: 46px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 0 14px;
+        outline: none;
+        background: #fafafa;
+    }
+
+    .remember-row{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 10px 0 16px;
+        font-size: 13px;
+    }
+
+    .auth-btn{
+        width: 100%;
+        height: 46px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ff4f9a, #f72585);
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+        margin-bottom: 14px;
+    }
+
+    .switch-text{
+        text-align: center;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .switch-text a{
+        color: #0ea5e9;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .social-title{
+        text-align: center;
+        color: #999;
+        font-size: 13px;
+        margin: 16px 0 14px;
+    }
+
+    .social-buttons{
+        display: flex;
+        gap: 12px;
+    }
+
+    .social-btn{
+        flex: 1;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 12px;
+        background: #fff;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .auth-form{
+        display: none;
+    }
+
+    .auth-form.active{
+        display: block;
+    }
+
+    .msg-box{
+        margin-bottom: 16px;
+    }
+
+    .msg{
+        padding: 12px 14px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .msg.success{
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+    }
+
+    .msg.error{
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+    }
+
+    @media (max-width: 900px){
+        .auth-layout{
+            grid-template-columns: 1fr;
+        }
+
+        .auth-left{
+            order: 2;
+        }
+
+        .auth-right{
+            order: 1;
+        }
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-layout">
+
+        <div class="auth-left">
+            <img src="{% static 'images/ChatGPT Image Feb 21, 2026, 04_25_15 PM.png' %}" alt="Auth Illustration">
+        </div>
+
+        <div>
+            {% if active_form == 'login' %}
+                <h2 class="auth-top-title">Welcome Back !</h2>
+            {% else %}
+                <h2 class="auth-top-title">Register Now !</h2>
+            {% endif %}
+
+            <div class="auth-right">
+
+                {% if messages %}
+                <div class="msg-box">
+                    {% for message in messages %}
+                        <div class="msg {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div id="loginFormBox" class="auth-form {% if active_form == 'login' %}active{% endif %}">
+                    <h3 class="form-title">Sign to your Account</h3>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ next_url }}">
+                        <input type="hidden" name="action" value="login">
+
+                        <div class="form-group">
+                            <label>Email Id</label>
+                            {{ login_form.username }}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            {{ login_form.password }}
+                        </div>
+
+                        <div class="remember-row">
+                            <label><input type="checkbox" checked> Remember me</label>
+                            <a href="#" style="color:#0ea5e9; text-decoration:none;">Forget Password?</a>
+                        </div>
+
+                        <button type="submit" class="auth-btn">Login</button>
+
+                        <div class="switch-text">
+                            Don’t have an account?
+                            <a href="{% url 'shop:auth_page' %}?form=register">Signup</a>
+
+                            {% comment %} <a href="javascript:void(0)" onclick="showRegister()">Signup</a> {% endcomment %}
+                        </div>
+
+                        <div class="social-title">Instant Login</div>
+
+                        <div class="social-buttons">
+                            <div class="social-btn">Continue With google</div>
+                            <div class="social-btn">Continue With facebook</div>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="registerFormBox" class="auth-form {% if active_form == 'register' %}active{% endif %}">
+                    <h3 class="form-title">Create Account</h3>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                      
+                        <form method="POST">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="register">
+    <input type="hidden" name="next" value="{{ next_url }}">
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            {{ register_form.first_name }}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Id</label>
+                            {{ register_form.username }}
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            {{ register_form.password }}
+                        </div>
+
+                        <div class="remember-row">
+                            <label><input type="checkbox" checked> Remember me</label>
+                        </div>
+
+                        <button type="submit" class="auth-btn">Register</button>
+
+                        <div class="switch-text">
+                            Already have an account?
+                        <a href="{% url 'shop:auth_page' %}?form=login">Login</a>
+
+                        </div>
+
+                        <div class="social-title">Instant Signup</div>
+
+                        <div class="social-buttons">
+                            <div class="social-btn">Continue With google</div>
+                            <div class="social-btn">Continue With facebook</div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showRegister(){
+    document.getElementById('loginFormBox').classList.remove('active');
+    document.getElementById('registerFormBox').classList.add('active');
+    window.history.replaceState({}, '', '?form=register');
+    document.querySelector('.auth-top-title').innerText = 'Register Now !';
+}
+
+function showLogin(){
+    document.getElementById('registerFormBox').classList.remove('active');
+    document.getElementById('loginFormBox').classList.add('active');
+    window.history.replaceState({}, '', '?form=login');
+    document.querySelector('.auth-top-title').innerText = 'Welcome Back !';
+}
+</script>
+
+{% endblock %}

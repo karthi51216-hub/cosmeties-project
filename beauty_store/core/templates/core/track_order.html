@@ -1,0 +1,102 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Track Order{% endblock %}
+
+{% block content %}
+<section class="track-order-page">
+    <div class="container">
+
+        {% for order in orders %}
+        <div class="track-order-card-wrap">
+
+            <div class="track-order-left">
+                <div class="track-order-title-bar">
+                    <h2>
+                        {% if order.items.first %}
+                            {{ order.items.first.product.name }}
+                        {% else %}
+                            Order #{{ order.id }}
+                        {% endif %}
+                    </h2>
+                </div>
+
+                <div class="track-progress-row">
+
+                    <div class="track-step {% if order.status == 'ordered' or order.status == 'processing' or order.status == 'shipped' or order.status == 'out_for_delivery' or order.status == 'delivered' %}active{% endif %}">
+                        <div class="track-icon">✓</div>
+                        <span>Ordered</span>
+                    </div>
+
+                    <div class="track-line {% if order.status == 'processing' or order.status == 'shipped' or order.status == 'out_for_delivery' or order.status == 'delivered' %}active{% endif %}"></div>
+
+                    <div class="track-step {% if order.status == 'processing' or order.status == 'shipped' or order.status == 'out_for_delivery' or order.status == 'delivered' %}active{% endif %}">
+                        <div class="track-icon">✓</div>
+                        <span>Processing</span>
+                    </div>
+
+                    <div class="track-line {% if order.status == 'shipped' or order.status == 'out_for_delivery' or order.status == 'delivered' %}active{% endif %}"></div>
+
+                    <div class="track-step {% if order.status == 'shipped' or order.status == 'out_for_delivery' or order.status == 'delivered' %}active{% endif %}">
+                        <div class="track-icon">✓</div>
+                        <span>Shipped</span>
+                    </div>
+
+                    <div class="track-line {% if order.status == 'out_for_delivery' or order.status == 'delivered' %}active{% endif %}"></div>
+
+                    <div class="track-step {% if order.status == 'out_for_delivery' or order.status == 'delivered' %}active{% endif %}">
+                        <div class="track-icon">✓</div>
+                        <span>Out for Delivery</span>
+                    </div>
+                </div>
+
+                <p class="track-status-text">
+                    {% if order.tracking_note %}
+                        {{ order.tracking_note }}
+                    {% else %}
+                        Your order status is currently {{ order.get_status_display }}.
+                    {% endif %}
+                </p>
+
+                <div class="track-map-box">
+                    <img src="{% static 'images/map.jpg' %}" alt="Track Map">
+                    <a href="#" class="view-map-btn">🗺 View Live Map</a>
+                </div>
+            </div>
+
+            <div class="track-order-right">
+                <div class="delivery-details-card">
+                    <h3>Delivery Details</h3>
+
+                    <div class="delivery-detail-item">
+                        <h4>Order Number</h4>
+                        <p>#{{ order.id }}</p>
+                    </div>
+
+                    <div class="delivery-detail-item">
+                        <h4>Shipping Address</h4>
+                        <p>{{ order.address }}</p>
+                    </div>
+
+                    <div class="delivery-detail-item">
+                        <h4>Shipping Method</h4>
+                        <p>{{ order.shipping_method }}</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {% if not forloop.last %}
+        <hr class="track-divider">
+        {% endif %}
+        {% empty %}
+        <div class="delivery-details-card">
+            <h3>No Orders Found</h3>
+            <p>You have no orders to track right now.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+{% endblock %}

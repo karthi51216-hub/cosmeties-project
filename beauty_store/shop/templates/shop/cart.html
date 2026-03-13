@@ -1,0 +1,335 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .cart-page{
+        max-width: 1200px;
+        margin: 40px auto 60px;
+        padding: 0 20px;
+    }
+
+    .cart-title{
+        font-size: 42px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 28px;
+    }
+
+    .cart-layout{
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 28px;
+        align-items: start;
+    }
+
+    .cart-left,
+    .cart-right{
+        background: #fff;
+        border: 1px solid #f3d7e5;
+        border-radius: 22px;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+    }
+
+    .cart-left{
+        padding: 24px;
+    }
+
+    .cart-right{
+        padding: 24px;
+        position: sticky;
+        top: 20px;
+    }
+
+    .cart-item{
+        display: flex;
+        gap: 20px;
+        padding: 18px 0;
+        border-bottom: 1px solid #f1e5eb;
+    }
+
+    .cart-item:last-child{
+        border-bottom: none;
+    }
+
+    .cart-image img,
+    .cart-image .no-image{
+        width: 120px;
+        height: 120px;
+        border-radius: 16px;
+        object-fit: cover;
+        background: #f4f4f4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #777;
+        font-size: 14px;
+    }
+
+    .cart-info{
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .cart-details h4{
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #1f2937;
+    }
+
+    .cart-details p{
+        margin: 6px 0;
+        color: #4b5563;
+        font-size: 15px;
+    }
+
+    .cart-price{
+        color: #f72585;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .cart-actions{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: space-between;
+        min-width: 160px;
+    }
+
+    .qty-box{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff5f9;
+        border: 1px solid #f4cddd;
+        border-radius: 14px;
+        padding: 8px 12px;
+    }
+
+    .qty-btn{
+        width: 34px;
+        height: 34px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ff7eb6, #f72585);
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+    .qty-count{
+        min-width: 24px;
+        text-align: center;
+        font-weight: 700;
+        color: #1f2937;
+    }
+
+    .remove-btn{
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: #fff0f4;
+        color: #e11d48;
+        border: 1px solid #f7c7d6;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .summary-title{
+        font-size: 30px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 18px;
+    }
+
+    .summary-line{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        color: #374151;
+        font-size: 16px;
+    }
+
+    .summary-total{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 18px;
+        margin-top: 8px;
+        border-top: 2px solid #f3dbe6;
+        font-size: 24px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .checkout-btn{
+        display: block;
+        width: 100%;
+        margin-top: 22px;
+        text-align: center;
+        padding: 16px;
+        border-radius: 14px;
+        text-decoration: none;
+        color: white;
+        font-size: 17px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ff5ba7, #f72585);
+        box-shadow: 0 10px 22px rgba(247, 37, 133, 0.25);
+    }
+
+    .checkout-btn:hover{
+        opacity: .95;
+    }
+
+    .empty-cart{
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-cart h3{
+        font-size: 28px;
+        margin-bottom: 10px;
+        color: #1f2937;
+    }
+
+    .empty-cart p{
+        color: #6b7280;
+        margin-bottom: 22px;
+        font-size: 16px;
+    }
+
+    .shop-btn{
+        display: inline-block;
+        padding: 14px 24px;
+        border-radius: 14px;
+        text-decoration: none;
+        color: #fff;
+        background: linear-gradient(135deg, #ff5ba7, #f72585);
+        font-weight: 700;
+    }
+
+    @media (max-width: 992px){
+        .cart-layout{
+            grid-template-columns: 1fr;
+        }
+
+        .cart-right{
+            position: static;
+        }
+    }
+
+    @media (max-width: 768px){
+        .cart-title{
+            font-size: 34px;
+        }
+
+        .cart-item{
+            flex-direction: column;
+        }
+
+        .cart-info{
+            flex-direction: column;
+        }
+
+        .cart-actions{
+            align-items: flex-start;
+        }
+
+        .cart-image img,
+        .cart-image .no-image{
+            width: 100%;
+            height: 240px;
+        }
+    }
+</style>
+
+<div class="cart-page">
+    <h1 class="cart-title">My Cart</h1>
+
+    {% if cart_items %}
+    <div class="cart-layout">
+        <div class="cart-left">
+            {% for item in cart_items %}
+            <div class="cart-item">
+                <div class="cart-image">
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                    {% else %}
+                        <div class="no-image">No Image</div>
+                    {% endif %}
+                </div>
+
+                <div class="cart-info">
+                    <div class="cart-details">
+                        <h4>{{ item.product.name }}</h4>
+                        <p>{{ item.product.short_description }}</p>
+                        <p>Price: <span class="cart-price">₹{{ item.product.final_price }}</span></p>
+                        <p>Subtotal: ₹{{ item.subtotal }}</p>
+                    </div>
+
+                    <div class="cart-actions">
+                        <div class="qty-box">
+                            <a href="{% url 'shop:update_cart_quantity' item.id 'minus' %}" class="qty-btn">-</a>
+                            <span class="qty-count">{{ item.quantity }}</span>
+                            <a href="{% url 'shop:update_cart_quantity' item.id 'plus' %}" class="qty-btn">+</a>
+                        </div>
+
+                        <a href="{% url 'shop:remove_cart_item' item.id %}" class="remove-btn">Remove</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="cart-right">
+            <h2 class="summary-title">Order Summary</h2>
+
+            <div class="summary-line">
+                <span>Items</span>
+                <span>{{ cart_items|length }}</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <span>₹{{ total }}</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Shipping</span>
+                <span>Free</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Tax</span>
+                <span>₹0</span>
+            </div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <span>₹{{ total }}</span>
+            </div>
+
+            <a href="{% url 'shop:checkout' %}" class="checkout-btn">Proceed to Checkout</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="cart-left empty-cart">
+        <h3>Your cart is empty</h3>
+        <p>Add your favourite beauty products to continue shopping.</p>
+        <a href="{% url 'shop:shop' %}" class="shop-btn">Continue Shopping</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+

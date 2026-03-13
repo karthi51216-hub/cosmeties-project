@@ -1,0 +1,168 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+
+<section class="contact-hero-section">
+    <div class="contact-hero-bg">
+        {% if contact and contact.hero_image %}
+            <img src="{{ contact.hero_image.url }}" alt="Contact Hero">
+        {% else %}
+            <img src="{% static 'images/contact-hero.jpg' %}" alt="Contact Hero">
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <div class="contact-hero-content">
+            <h1>{{ contact.hero_title|default:"Get In Touch" }}</h1>
+            <p>
+                {{ contact.hero_subtitle|default:"Whether you have a question about our formulas or your recent order, our beauty experts are here to help." }}
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="contact-main-section">
+    <div class="container">
+        <div class="contact-grid">
+
+            <!-- LEFT FORM -->
+            <div class="contact-form-card">
+                <h3>Send a Message</h3>
+
+                <form method="POST" id="contactForm">
+                    {% csrf_token %}
+
+                    <div class="contact-form-row">
+                        <div class="contact-form-group">
+                            <label>Full Name</label>
+                            <input
+                                type="text"
+                                name="full_name"
+                                id="full_name"
+                                placeholder="Narmatha"
+                                value="{{ initial_name }}"
+                                data-default="{{ initial_name|default:'Narmatha' }}"
+                            >
+                        </div>
+
+                        <div class="contact-form-group">
+                            <label>Email Id</label>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                placeholder="narmatha@gmail.com"
+                                value="{{ initial_email }}"
+                                data-default="{{ initial_email|default:'narmatha@gmail.com' }}"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="contact-form-group contact-phone-group">
+                        <label>Mobile No</label>
+                        <input
+                            type="text"
+                            name="mobile"
+                            id="mobile"
+                            placeholder="1234567890"
+                            data-default="1234567890"
+                        >
+                    </div>
+
+                    <div class="contact-form-group">
+                        <label>Message</label>
+                        <textarea
+                            name="message"
+                            id="message"
+                            rows="4"
+                            placeholder="Type your message here..."
+                            data-default="I would like to know more about your skincare products."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="contact-send-btn">Send</button>
+                </form>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="contact-right-side">
+
+                <div class="customer-service-card">
+                    <h3>Customer Services</h3>
+
+                    <div class="service-item">
+                        <div class="service-icon service-icon-email">✉</div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>{{ contact.email|default:"support@glowify@gmail.com" }}</p>
+                        </div>
+                    </div>
+
+                    <div class="service-item">
+                        <div class="service-icon service-icon-phone">📞</div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>{{ contact.phone|default:"+91-1234567890" }}</p>
+                            <p>{{ contact.phone_two|default:"+91-1234567890" }}</p>
+                        </div>
+                    </div>
+                </div>
+
+              
+
+ <a href="{% url 'core:track_order' %}" class="quick-action-card quick-action-link">
+    <span>Track You Order</span>
+    <span class="quick-action-arrow">❯</span>
+</a>
+
+<a href="#" class="quick-action-card quick-action-link">
+    <span>Cancel Order</span>
+    <span class="quick-action-arrow">❯</span>
+</a>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+
+            <div class="faq-list">
+                {% for faq in faqs %}
+                <details class="faq-item">
+                    <summary>{{ forloop.counter }}. {{ faq.question }}</summary>
+                    <div class="faq-answer">
+                        <p>{{ faq.answer }}</p>
+                    </div>
+                </details>
+                {% empty %}
+                <details class="faq-item">
+                    <summary>1. Is Cream Luxe Finish lipstick long-lasting?</summary>
+                    <div class="faq-answer">
+                        <p>Yes, it is designed for long-lasting comfortable wear.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>2. Is it matte or glossy?</summary>
+                    <div class="faq-answer">
+                        <p>It depends on the product type. Check the product details for finish.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>3. Does it dry out lips?</summary>
+                    <div class="faq-answer">
+                        <p>No, most of our formulas are enriched with nourishing ingredients.</p>
+                    </div>
+                </details>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.success-wrap{max-width:1280px;margin:30px auto 60px;padding:0 20px;}
+.success-grid{display:grid;grid-template-columns:1.5fr 340px;gap:28px}
+.success-left,.success-right{background:#fff;border:1px solid #f4dbe6;border-radius:20px;padding:24px;box-shadow:0 8px 18px rgba(0,0,0,.05)}
+.pink-box{background:linear-gradient(135deg,#ff4f9a,#f78fc1);color:#fff;border-radius:14px;padding:22px;margin:18px 0}
+.track-btn{display:inline-block;margin-top:20px;padding:12px 24px;background:linear-gradient(135deg,#ff4f9a,#f72585);color:#fff;text-decoration:none;border-radius:10px;font-weight:700}
+.summary-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.summary-item img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.summary-line{display:flex;justify-content:space-between;margin-top:10px}
+.summary-total{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #ddd;font-weight:700}
+@media(max-width:960px){.success-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="success-wrap">
+  <h2>Thank you for Your Purchase !</h2>
+
+  <div class="success-grid">
+    <div class="success-left">
+      <div class="pink-box">
+  <h3>Order No #{{ order.id }}</h3>
+  <div>{{ order.created_at|date:"M d, Y \\a\\t h:i A" }}</div>
+</div>
+
+      <h3>Billing Address:</h3>
+      <p><strong>Name</strong> : {{ order.full_name }}</p>
+      <p><strong>Address</strong> : {{ order.address }}</p>
+      <p><strong>Phone No</strong> : {{ order.phone }}</p>
+
+      <p style="margin-top:26px;"><strong>Estimated Delivery</strong><br>Thursday, March 03rd<br><small>via premium express courier</small></p>
+
+      <a href="{% url 'shop:order_tracking' order.id %}" class="track-btn">Track Order</a>
+    </div>
+
+    <div class="success-right">
+      <h3>Order Summary</h3>
+
+      {% for item in order_items %}
+      <div class="summary-item">
+        {% if item.product.image %}
+        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+        {% endif %}
+        <div style="flex:1">
+          <div><strong>{{ item.product.name }}</strong></div>
+          <div>Qty: {{ item.quantity }}</div>
+        </div>
+        <div><strong>₹{{ item.price|floatformat:0 }}</strong></div>
+
+      </div>
+      {% endfor %}
+
+      <div class="summary-line"><span>Subtotal</span><span>₹{{ subtotal }}</span></div>
+      <div class="summary-line"><span>Estimated Shipping</span><span>₹{{ shipping_charge }}</span></div>
+      <div class="summary-line"><span>GST</span><span>₹{{ gst }}</span></div>
+      <div class="summary-total"><span>Total</span><span>₹{{ order.total }}</span></div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
